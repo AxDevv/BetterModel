@@ -77,12 +77,12 @@ public interface DisplayAccessor {
     }
 
     @Accessor("DATA_WIDTH_ID")
-    static @NotNull EntityDataAccessor<Float> bettermodel$getDataWidthId() {
+    static @NotNull EntityDataAccessor<Integer> bettermodel$getDataWidthId() {
         throw new UnsupportedOperationException("Implemented via mixin");
     }
 
     @Accessor("DATA_HEIGHT_ID")
-    static @NotNull EntityDataAccessor<Float> bettermodel$getDataHeightId() {
+    static @NotNull EntityDataAccessor<Integer> bettermodel$getDataHeightId() {
         throw new UnsupportedOperationException("Implemented via mixin");
     }
 

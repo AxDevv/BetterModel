@@ -40,6 +40,13 @@ internal val ITEM_ENTITY_DATA = buildList {
     DISPLAY_SET.subList(7, DISPLAY_SET.size).mapTo(this) { it.id }
 }.toIntSet()
 
+internal val ITEM_ENTITY_DATA_FILTERED = buildList {
+    add(SHARED_FLAG)
+    addAll(ITEM_DISPLAY_ID)
+    add(Display.DATA_POS_ROT_INTERPOLATION_DURATION_ID.id)
+    DISPLAY_SET.subList(7, DISPLAY_SET.size).mapTo(this) { it.id }
+}.filter { it != 7 && it != 8 }.toIntSet()
+
 @Suppress("UNCHECKED_CAST")
 private val DISPLAY_INTERPOLATION_DELAY = (DISPLAY_SET.first() as EntityDataAccessor<Int>).run {
     SynchedEntityData.DataValue(id, serializer, 0)

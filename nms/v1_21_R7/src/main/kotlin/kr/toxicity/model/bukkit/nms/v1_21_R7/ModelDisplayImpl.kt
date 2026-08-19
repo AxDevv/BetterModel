@@ -181,7 +181,7 @@ internal class ModelDisplayImpl(
             entityData.pack(
                 clean = true,
                 itemFilter = { it.isDirty },
-                valueFilter = { ITEM_ENTITY_DATA.contains(it.id) }
+                valueFilter = { ITEM_ENTITY_DATA_FILTERED.contains(it.id) }
             )
         }?.markVisible(!invisible())?.run {
             bundler += ClientboundSetEntityDataPacket(display.id, this)
@@ -191,7 +191,7 @@ internal class ModelDisplayImpl(
     override fun sendEntityData(showItem: Boolean, bundler: PacketBundler) {
         entityDataLock.accessToLock {
             entityData.pack(
-                valueFilter = { ITEM_ENTITY_DATA.contains(it.id) }
+                valueFilter = { ITEM_ENTITY_DATA_FILTERED.contains(it.id) }
             )
         }?.markVisible(showItem && !invisible())?.run {
             bundler += ClientboundSetEntityDataPacket(display.id, this)
